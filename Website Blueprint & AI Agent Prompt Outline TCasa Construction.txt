@@ -1,0 +1,17 @@
+Act as a senior frontend developer and UI/UX designer. Build a sleek, modern, responsive website for TCasa Construction using modern HTML5, Tailwind CSS, and JavaScript.
+
+Design Guidelines:
+- Color Palette: Deep charcoal (#1A1E24) for dark sections/footers, vibrant red accent (#D93829) for primary buttons and CTA badges, crisp white/light gray background.
+- Typography: Bold modern sans-serif headings and clean legible body text.
+
+Include the following sections:
+1. Header: Sticky navigation with logo, quick contact info (347-863-3813), and a prominent "Get A Quote" button.
+2. Hero Section: Headline "Building Inspiring Spaces — We Build Inspiring Residential Spaces" with dynamic background image and dual CTAs.
+3. Core Values & Features: Grid featuring Reliability, Great Communication, Integrity, and Quality Work.
+4. Services Cards:
+   - Kitchen Renovation
+   - Basement Remodeling
+   - Custom Additions & Closets
+5. Client Reviews Carousel/Grid: Embed testimonials from Elana Goldstein, Rosa Lopez, Thomas Calahan, and Ellen G.
+6. Service Areas Section: List Flushing, Brooklyn, Jamaica, Bayside, Queens Village, Little Neck, Whitestone, Floral Park, Bellerose, and Montgomery, NY.
+7. Interactive Quote Request Form & Contact Footer: Form collecting Name, Phone, Service Needed, Project Details, and Address (2 County Line Rd, Farmingdale, NY 11735 | Hours: Mon-Sun 8AM-8PM).
