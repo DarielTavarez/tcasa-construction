@@ -109,6 +109,7 @@
   const sentModalTitle = document.getElementById('sentModalTitle');
   const sentModalText = document.getElementById('sentModalText');
   const sentModalSummary = document.getElementById('sentModalSummary');
+  const sentModalWhatsappBtn = document.getElementById('sentModalWhatsappBtn');
   const closeSentModalBtn = document.getElementById('closeSentModalBtn');
   const sentModalDoneBtn = document.getElementById('sentModalDoneBtn');
   const sentToast = document.getElementById('sentToast');
@@ -131,10 +132,18 @@
     if (toastTimer) clearTimeout(toastTimer);
   });
 
-  const openSentModal = ({ title, text, summaryHtml, toastText }) => {
+  const openSentModal = ({ title, text, summaryHtml, toastText, whatsappUrl }) => {
     if (sentModalTitle) sentModalTitle.textContent = title;
     if (sentModalText) sentModalText.textContent = text;
     if (sentModalSummary) sentModalSummary.innerHTML = summaryHtml;
+    if (sentModalWhatsappBtn) {
+      if (whatsappUrl) {
+        sentModalWhatsappBtn.href = whatsappUrl;
+        sentModalWhatsappBtn.hidden = false;
+      } else {
+        sentModalWhatsappBtn.hidden = true;
+      }
+    }
     if (sentModal) {
       sentModal.hidden = false;
       document.body.style.overflow = 'hidden';
@@ -284,17 +293,32 @@
         quoteSubject.value = `New Free Quote Request (${channel}) — ${service} (${name})`;
       }
 
+      const waMessage =
+        `Hello TCasa Construction, I would like a free quote:\n\n` +
+        `Name: ${name}\n` +
+        `Phone: ${phone}\n` +
+        (email ? `Email: ${email}\n` : '') +
+        `Service Needed: ${service}\n` +
+        `Address / Area: ${address}\n` +
+        `Project Details: ${details}`;
+      const waUrl = `https://wa.me/13478633813?text=${encodeURIComponent(waMessage)}`;
+
+      // Open WhatsApp immediately inside user gesture so browsers never block it
+      if (channel === 'WhatsApp') {
+        window.open(waUrl, '_blank', 'noopener');
+      }
+
       const originalEmailHtml = quoteSubmitBtn ? quoteSubmitBtn.innerHTML : '';
       const originalWaHtml = quoteWhatsappSubmitBtn ? quoteWhatsappSubmitBtn.innerHTML : '';
       if (quoteSubmitBtn) quoteSubmitBtn.disabled = true;
       if (quoteWhatsappSubmitBtn) quoteWhatsappSubmitBtn.disabled = true;
-      if (activeBtn) activeBtn.textContent = 'Sending...';
+      if (activeBtn) activeBtn.textContent = channel === 'WhatsApp' ? 'Opening WhatsApp...' : 'Sending...';
 
       try {
         await submitToWeb3Forms(quoteForm);
 
         const summaryHtml = `
-          <div><strong>Sent Via:</strong> ${escapeHtml(channel)} (Instant Delivery)</div>
+          <div><strong>Sent Via:</strong> ${escapeHtml(channel)}</div>
           <div><strong>Name:</strong> ${escapeHtml(name)}</div>
           <div><strong>Phone:</strong> ${escapeHtml(phone)}</div>
           ${email ? `<div><strong>Email:</strong> ${escapeHtml(email)}</div>` : ''}
@@ -311,17 +335,38 @@
         quoteSuccess?.classList.add('is-visible');
 
         openSentModal({
-          title: 'Your Quote Request Was Sent!',
+          title: channel === 'WhatsApp' ? 'WhatsApp Opened & Copy Sent!' : 'Your Quote Request Was Sent!',
           text:
             channel === 'WhatsApp'
-              ? 'We received your quote request right away and noted that you prefer a WhatsApp reply. Our team will reach out shortly during business hours (Mon–Sat 8am–5pm).'
+              ? 'WhatsApp opened in a new tab with your quote pre-filled to (347) 863-3813 — just tap Send in WhatsApp! We also sent a copy straight to our team.'
               : 'We received your quote request right away! Our team will reach out shortly during business hours (Mon–Sat 8am–5pm).',
           summaryHtml,
-          toastText: 'Quote request sent! We will reach out shortly.',
+          toastText:
+            channel === 'WhatsApp'
+              ? 'WhatsApp opened with your quote & copy sent!'
+              : 'Quote request sent! We will reach out shortly.',
+          whatsappUrl: channel === 'WhatsApp' ? waUrl : '',
         });
       } catch (err) {
         console.error('Web3Forms quote submit error:', err);
-        if (quoteError) {
+        if (channel === 'WhatsApp') {
+          // WhatsApp already opened — still show confirmation with backup WhatsApp link
+          const summaryHtml = `
+            <div><strong>Sent Via:</strong> WhatsApp</div>
+            <div><strong>Name:</strong> ${escapeHtml(name)}</div>
+            <div><strong>Phone:</strong> ${escapeHtml(phone)}</div>
+            <div><strong>Service Needed:</strong> ${escapeHtml(service)}</div>
+            <div><strong>Address / Area:</strong> ${escapeHtml(address)}</div>
+            <div><strong>Project Details:</strong> ${escapeHtml(details)}</div>
+          `;
+          openSentModal({
+            title: 'WhatsApp Opened With Your Quote!',
+            text: 'WhatsApp opened in a new tab with your pre-filled quote to (347) 863-3813. If it did not open, click "Open WhatsApp Chat" below.',
+            summaryHtml,
+            toastText: 'WhatsApp opened with your quote!',
+            whatsappUrl: waUrl,
+          });
+        } else if (quoteError) {
           quoteError.textContent =
             (err && err.message ? `${err.message} ` : '') +
             'Please try again, or call/text (516) 400-3940 or WhatsApp (347) 863-3813.';
