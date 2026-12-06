@@ -303,6 +303,46 @@ h1, h2, h3, h4 {
   color: rgba(255, 255, 255, 0.28);
 }
 
+.top-bar__social {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.top-bar__follow {
+  font-family: var(--font-heading);
+  font-weight: 800;
+  color: var(--orange);
+  letter-spacing: 0.02em;
+}
+
+.top-bar__social-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border-radius: var(--radius-sm);
+  background-color: var(--navy-muted);
+  color: var(--white);
+  transition: background-color var(--transition), color var(--transition);
+}
+
+.top-bar__social-link svg {
+  width: 13px;
+  height: 13px;
+}
+
+.top-bar__social-link:hover {
+  background-color: var(--orange);
+  color: var(--white);
+}
+
+.top-bar__handle {
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.86);
+}
+
 .site-header {
   position: sticky;
   top: 0;
