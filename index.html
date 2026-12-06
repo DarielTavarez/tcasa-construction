@@ -700,7 +700,12 @@
               <h3>Request Your Free Quote</h3>
               <p>Complete the form below &mdash; we respond to all inquiries during business hours (Mon&ndash;Sat 8am&ndash;5pm).</p>
 
-              <form id="quoteForm" novalidate>
+              <form id="quoteForm" action="https://api.web3forms.com/submit" method="POST" novalidate>
+                <input type="hidden" name="access_key" value="7db93c45-92fa-4e5e-8554-c3f87f49c984">
+                <input type="hidden" name="subject" id="quoteSubject" value="New Free Quote Request — TCasa Construction">
+                <input type="hidden" name="from_name" value="TCasa Construction Website">
+                <input type="checkbox" name="botcheck" style="display: none;" tabindex="-1" autocomplete="off">
+
                 <div class="form-grid">
                   <div class="form-field">
                     <label for="clientName">Full Name <span>*</span></label>
@@ -712,6 +717,21 @@
                     <label for="clientPhone">Phone Number <span>*</span></label>
                     <input type="tel" id="clientPhone" name="phone" placeholder="(516) 555-0192" required autocomplete="tel">
                     <span class="form-error">Please enter a valid 10-digit phone number.</span>
+                  </div>
+
+                  <div class="form-field">
+                    <label for="clientEmail">Email Address</label>
+                    <input type="email" id="clientEmail" name="email" placeholder="you@example.com (optional)" autocomplete="email">
+                    <span class="form-error">Please enter a valid email address.</span>
+                  </div>
+
+                  <div class="form-field">
+                    <label for="preferredContact">Preferred Contact Method</label>
+                    <select id="preferredContact" name="preferred_contact">
+                      <option value="Call or Text">Call or Text</option>
+                      <option value="WhatsApp">WhatsApp</option>
+                      <option value="Email">Email</option>
+                    </select>
                   </div>
 
                   <div class="form-field">
@@ -736,13 +756,15 @@
 
                   <div class="form-field form-field--full">
                     <label for="projectDetails">Project Details <span>*</span></label>
-                    <textarea id="projectDetails" name="details" placeholder="Tell us about your space, goals, approximate square footage, and target timeline..." required></textarea>
+                    <textarea id="projectDetails" name="message" placeholder="Tell us about your space, goals, approximate square footage, and target timeline..." required></textarea>
                     <span class="form-error">Please share a brief overview of your project.</span>
                   </div>
                 </div>
 
+                <div class="form-status-error" id="quoteError" role="alert"></div>
+
                 <div class="form-actions">
-                  <button type="submit" class="btn btn--primary">
+                  <button type="submit" class="btn btn--primary" id="quoteSubmitBtn">
                     Submit Free Quote Request
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
                   </button>
@@ -753,14 +775,13 @@
 
             <!-- Interactive Confirmation Panel -->
             <div class="quote-success" id="quoteSuccess" aria-live="polite">
-              <span class="quote-success__badge">Request Ready</span>
-              <h4>Thank You! Your Quote Details Are Prepared.</h4>
-              <p>We&rsquo;ve logged your project summary below. For the fastest response from our team, send it directly via WhatsApp or Email with one click, or call/text <strong>(516) 400-3940</strong>.</p>
+              <span class="quote-success__badge">Request Sent</span>
+              <h4>Thank You! We Received Your Quote Request.</h4>
+              <p>Your project details have been sent directly to the TCasa Construction team. We&rsquo;ll follow up during business hours (Mon&ndash;Sat 8am&ndash;5pm), or you can call/text us anytime at <strong>(516) 400-3940</strong>.</p>
               <div class="quote-summary" id="quoteSummary"></div>
               <div class="quote-success__btns">
-                <a href="#" id="sendWhatsappBtn" target="_blank" rel="noopener" class="btn btn--primary btn--sm">Send via WhatsApp (347) 863-3813</a>
-                <a href="#" id="sendEmailBtn" class="btn btn--navy btn--sm">Send via Email</a>
-                <button type="button" id="resetQuoteBtn" class="btn btn--outline-navy btn--sm">Edit / New Request</button>
+                <a href="#" id="sendWhatsappBtn" target="_blank" rel="noopener" class="btn btn--primary btn--sm">Also Send on WhatsApp (347) 863-3813</a>
+                <button type="button" id="resetQuoteBtn" class="btn btn--outline-navy btn--sm">Submit Another Request</button>
               </div>
             </div>
           </div>
@@ -855,8 +876,14 @@
 
       <div class="modal-body">
         <div id="handymanFormContainer">
-          <p class="modal-intro">Fill out your repair or punch list below and submit &mdash; your request goes straight to <strong>tcasaconstruction@gmail.com</strong>.</p>
-          <form id="handymanForm" novalidate>
+          <p class="modal-intro">Fill out your repair or punch list below &mdash; your booking request is sent straight to our team at <strong>tcasaconstruction@gmail.com</strong>.</p>
+          <form id="handymanForm" action="https://api.web3forms.com/submit" method="POST" novalidate>
+            <input type="hidden" name="access_key" value="7db93c45-92fa-4e5e-8554-c3f87f49c984">
+            <input type="hidden" name="subject" id="hmSubject" value="New Handyman Visit Request — TCasa Construction">
+            <input type="hidden" name="from_name" value="TCasa Construction Website">
+            <input type="hidden" name="service" value="Handyman & Home Maintenance">
+            <input type="checkbox" name="botcheck" style="display: none;" tabindex="-1" autocomplete="off">
+
             <div class="form-grid">
               <div class="form-field">
                 <label for="hmName">Full Name <span>*</span></label>
@@ -878,7 +905,7 @@
 
               <div class="form-field">
                 <label for="hmArea">Service Area <span>*</span></label>
-                <select id="hmArea" name="area" required>
+                <select id="hmArea" name="service_area" required>
                   <option value="">Select your area...</option>
                   <option value="Queens">Queens</option>
                   <option value="Brooklyn">Brooklyn</option>
@@ -891,30 +918,31 @@
 
               <div class="form-field form-field--full">
                 <label for="hmTasks">Repair / Punch List Details <span>*</span></label>
-                <textarea id="hmTasks" name="tasks" placeholder="List the small fixes, repairs, or maintenance items you'd like handled..." required></textarea>
+                <textarea id="hmTasks" name="message" placeholder="List the small fixes, repairs, or maintenance items you'd like handled..." required></textarea>
                 <span class="form-error">Please share the items you need help with.</span>
               </div>
             </div>
 
+            <div class="form-status-error" id="handymanError" role="alert"></div>
+
             <div class="form-actions">
-              <button type="submit" class="btn btn--primary">
-                Send Handyman Request to Email
+              <button type="submit" class="btn btn--primary" id="hmSubmitBtn">
+                Book Handyman Visit
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
               </button>
-              <span class="form-note">Sends to tcasaconstruction@gmail.com</span>
+              <span class="form-note">Sends directly to our team</span>
             </div>
           </form>
         </div>
 
         <div class="quote-success" id="handymanSuccess" aria-live="polite">
-          <span class="quote-success__badge">Email Ready</span>
-          <h4>Your Handyman Visit Request Is Ready to Send!</h4>
-          <p>Your email client should open automatically addressed to <strong>tcasaconstruction@gmail.com</strong>. If it didn&rsquo;t open, click below to open your email or send via WhatsApp instead.</p>
+          <span class="quote-success__badge">Request Sent</span>
+          <h4>We Received Your Handyman Visit Request!</h4>
+          <p>Your repair list has been sent directly to the TCasa Construction team. We&rsquo;ll reach out promptly to schedule your visit, or you can message us on WhatsApp with photos anytime.</p>
           <div class="quote-summary" id="handymanSummary"></div>
           <div class="quote-success__btns">
-            <a href="#" id="hmMailtoBtn" class="btn btn--primary btn--sm">Open Email to tcasaconstruction@gmail.com</a>
-            <a href="#" id="hmWhatsappBtn" target="_blank" rel="noopener" class="btn btn--navy btn--sm">Send on WhatsApp Instead</a>
-            <button type="button" id="hmResetBtn" class="btn btn--outline-navy btn--sm">Edit Request</button>
+            <a href="#" id="hmWhatsappBtn" target="_blank" rel="noopener" class="btn btn--primary btn--sm">Send Photos on WhatsApp</a>
+            <button type="button" id="hmResetBtn" class="btn btn--outline-navy btn--sm">Book Another Visit</button>
           </div>
         </div>
       </div>

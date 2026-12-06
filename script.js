@@ -99,10 +99,31 @@
     }
   });
 
+  const WEB3FORMS_ENDPOINT = 'https://api.web3forms.com/submit';
+
+  const escapeHtml = (str) =>
+    str.replace(/[&<>"']/g, (m) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
+
+  const submitToWeb3Forms = async (formEl) => {
+    const formData = new FormData(formEl);
+    const response = await fetch(WEB3FORMS_ENDPOINT, {
+      method: 'POST',
+      headers: { Accept: 'application/json' },
+      body: formData,
+    });
+    const data = await response.json();
+    if (!response.ok || !data.success) {
+      throw new Error(data.message || 'Unable to send your request right now.');
+    }
+    return data;
+  };
+
   const quoteForm = document.getElementById('quoteForm');
   const quoteSummary = document.getElementById('quoteSummary');
+  const quoteError = document.getElementById('quoteError');
+  const quoteSubmitBtn = document.getElementById('quoteSubmitBtn');
+  const quoteSubject = document.getElementById('quoteSubject');
   const sendWhatsappBtn = document.getElementById('sendWhatsappBtn');
-  const sendEmailBtn = document.getElementById('sendEmailBtn');
   const resetQuoteBtn = document.getElementById('resetQuoteBtn');
 
   if (quoteForm) {
@@ -114,6 +135,10 @@
       {
         el: document.getElementById('clientPhone'),
         validate: (v) => v.replace(/\D/g, '').length >= 10,
+      },
+      {
+        el: document.getElementById('clientEmail'),
+        validate: (v) => v.trim() === '' || /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.trim()),
       },
       {
         el: document.getElementById('serviceNeeded'),
@@ -142,8 +167,13 @@
       });
     });
 
-    quoteForm.addEventListener('submit', (e) => {
+    quoteForm.addEventListener('submit', async (e) => {
       e.preventDefault();
+      if (quoteError) {
+        quoteError.textContent = '';
+        quoteError.classList.remove('is-visible');
+      }
+
       let isValid = true;
       let firstInvalid = null;
 
@@ -164,42 +194,65 @@
 
       const name = document.getElementById('clientName').value.trim();
       const phone = document.getElementById('clientPhone').value.trim();
+      const email = document.getElementById('clientEmail').value.trim();
+      const preferredContact = document.getElementById('preferredContact')?.value || 'Call or Text';
       const service = document.getElementById('serviceNeeded').value.trim();
       const address = document.getElementById('projectAddress').value.trim();
       const details = document.getElementById('projectDetails').value.trim();
 
-      const escapeHtml = (str) =>
-        str.replace(/[&<>"']/g, (m) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
-
-      if (quoteSummary) {
-        quoteSummary.innerHTML = `
-          <div><strong>Name:</strong> ${escapeHtml(name)}</div>
-          <div><strong>Phone:</strong> ${escapeHtml(phone)}</div>
-          <div><strong>Service Needed:</strong> ${escapeHtml(service)}</div>
-          <div><strong>Address / Area:</strong> ${escapeHtml(address)}</div>
-          <div><strong>Project Details:</strong> ${escapeHtml(details)}</div>
-        `;
+      if (quoteSubject) {
+        quoteSubject.value = `New Free Quote Request — ${service} (${name})`;
       }
 
-      const messageText =
-        `Hello TCasa Construction, I would like a free estimate:\n` +
-        `Name: ${name}\n` +
-        `Phone: ${phone}\n` +
-        `Service: ${service}\n` +
-        `Address/Area: ${address}\n` +
-        `Details: ${details}`;
-
-      if (sendWhatsappBtn) {
-        sendWhatsappBtn.href = `https://wa.me/13478633813?text=${encodeURIComponent(messageText)}`;
+      const originalBtnHtml = quoteSubmitBtn ? quoteSubmitBtn.innerHTML : '';
+      if (quoteSubmitBtn) {
+        quoteSubmitBtn.disabled = true;
+        quoteSubmitBtn.textContent = 'Sending Request...';
       }
 
-      if (sendEmailBtn) {
-        const subject = `Free Quote Request — ${service} (${name})`;
-        sendEmailBtn.href = `mailto:tcasaconstruction@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(messageText)}`;
-      }
+      try {
+        await submitToWeb3Forms(quoteForm);
 
-      if (quoteFormContainer) quoteFormContainer.style.display = 'none';
-      quoteSuccess?.classList.add('is-visible');
+        if (quoteSummary) {
+          quoteSummary.innerHTML = `
+            <div><strong>Name:</strong> ${escapeHtml(name)}</div>
+            <div><strong>Phone:</strong> ${escapeHtml(phone)}</div>
+            ${email ? `<div><strong>Email:</strong> ${escapeHtml(email)}</div>` : ''}
+            <div><strong>Preferred Contact:</strong> ${escapeHtml(preferredContact)}</div>
+            <div><strong>Service Needed:</strong> ${escapeHtml(service)}</div>
+            <div><strong>Address / Area:</strong> ${escapeHtml(address)}</div>
+            <div><strong>Project Details:</strong> ${escapeHtml(details)}</div>
+          `;
+        }
+
+        const messageText =
+          `Hello TCasa Construction, I just submitted a free estimate request:\n` +
+          `Name: ${name}\n` +
+          `Phone: ${phone}\n` +
+          (email ? `Email: ${email}\n` : '') +
+          `Service: ${service}\n` +
+          `Address/Area: ${address}\n` +
+          `Details: ${details}`;
+
+        if (sendWhatsappBtn) {
+          sendWhatsappBtn.href = `https://wa.me/13478633813?text=${encodeURIComponent(messageText)}`;
+        }
+
+        quoteForm.reset();
+        if (quoteFormContainer) quoteFormContainer.style.display = 'none';
+        quoteSuccess?.classList.add('is-visible');
+      } catch (err) {
+        if (quoteError) {
+          quoteError.textContent =
+            'We could not submit the form right now. Please try again, or call/text (516) 400-3940 or WhatsApp (347) 863-3813.';
+          quoteError.classList.add('is-visible');
+        }
+      } finally {
+        if (quoteSubmitBtn) {
+          quoteSubmitBtn.disabled = false;
+          quoteSubmitBtn.innerHTML = originalBtnHtml;
+        }
+      }
     });
   }
 
@@ -208,7 +261,7 @@
     if (quoteFormContainer) quoteFormContainer.style.display = 'block';
   });
 
-  // 6. Handyman Visit Booking Modal (Opens form & sends directly to tcasaconstruction@gmail.com)
+  // 6. Handyman Visit Booking Modal (Powered by Web3Forms)
   const handymanModal = document.getElementById('handymanModal');
   const openHandymanModalBtn = document.getElementById('openHandymanModalBtn');
   const closeHandymanModalBtn = document.getElementById('closeHandymanModalBtn');
@@ -216,7 +269,9 @@
   const handymanFormContainer = document.getElementById('handymanFormContainer');
   const handymanSuccess = document.getElementById('handymanSuccess');
   const handymanSummary = document.getElementById('handymanSummary');
-  const hmMailtoBtn = document.getElementById('hmMailtoBtn');
+  const handymanError = document.getElementById('handymanError');
+  const hmSubmitBtn = document.getElementById('hmSubmitBtn');
+  const hmSubject = document.getElementById('hmSubject');
   const hmWhatsappBtn = document.getElementById('hmWhatsappBtn');
   const hmResetBtn = document.getElementById('hmResetBtn');
   const hmPhoneInput = document.getElementById('hmPhone');
@@ -276,8 +331,13 @@
       });
     });
 
-    handymanForm.addEventListener('submit', (e) => {
+    handymanForm.addEventListener('submit', async (e) => {
       e.preventDefault();
+      if (handymanError) {
+        handymanError.textContent = '';
+        handymanError.classList.remove('is-visible');
+      }
+
       let isValid = true;
       let firstInvalid = null;
 
@@ -302,39 +362,56 @@
       const area = document.getElementById('hmArea').value.trim();
       const tasks = document.getElementById('hmTasks').value.trim();
 
-      const escapeHtml = (str) =>
-        str.replace(/[&<>"']/g, (m) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
-
-      if (handymanSummary) {
-        handymanSummary.innerHTML = `
-          <div><strong>Name:</strong> ${escapeHtml(name)}</div>
-          <div><strong>Phone:</strong> ${escapeHtml(phone)}</div>
-          <div><strong>Email:</strong> ${escapeHtml(email)}</div>
-          <div><strong>Service Area:</strong> ${escapeHtml(area)}</div>
-          <div><strong>Repair / Punch List:</strong> ${escapeHtml(tasks)}</div>
-        `;
+      if (hmSubject) {
+        hmSubject.value = `New Handyman Visit Request — ${name} (${area})`;
       }
 
-      const subject = `Handyman Visit Request — ${name} (${area})`;
-      const body =
-        `Hello TCasa Construction,\n\nI would like to book a Handyman & Home Maintenance visit:\n\n` +
-        `Name: ${name}\n` +
-        `Phone: ${phone}\n` +
-        `Email: ${email}\n` +
-        `Service Area: ${area}\n\n` +
-        `Repair / Punch List:\n${tasks}`;
+      const originalBtnHtml = hmSubmitBtn ? hmSubmitBtn.innerHTML : '';
+      if (hmSubmitBtn) {
+        hmSubmitBtn.disabled = true;
+        hmSubmitBtn.textContent = 'Sending Request...';
+      }
 
-      const mailtoHref = `mailto:tcasaconstruction@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-      const waHref = `https://wa.me/13478633813?text=${encodeURIComponent(body)}`;
+      try {
+        await submitToWeb3Forms(handymanForm);
 
-      if (hmMailtoBtn) hmMailtoBtn.href = mailtoHref;
-      if (hmWhatsappBtn) hmWhatsappBtn.href = waHref;
+        if (handymanSummary) {
+          handymanSummary.innerHTML = `
+            <div><strong>Name:</strong> ${escapeHtml(name)}</div>
+            <div><strong>Phone:</strong> ${escapeHtml(phone)}</div>
+            <div><strong>Email:</strong> ${escapeHtml(email)}</div>
+            <div><strong>Service Area:</strong> ${escapeHtml(area)}</div>
+            <div><strong>Repair / Punch List:</strong> ${escapeHtml(tasks)}</div>
+          `;
+        }
 
-      if (handymanFormContainer) handymanFormContainer.style.display = 'none';
-      handymanSuccess?.classList.add('is-visible');
+        const body =
+          `Hello TCasa Construction, I just booked a Handyman & Home Maintenance visit:\n\n` +
+          `Name: ${name}\n` +
+          `Phone: ${phone}\n` +
+          `Email: ${email}\n` +
+          `Service Area: ${area}\n\n` +
+          `Repair / Punch List:\n${tasks}`;
 
-      // Launch email client directly addressed to tcasaconstruction@gmail.com
-      window.location.href = mailtoHref;
+        if (hmWhatsappBtn) {
+          hmWhatsappBtn.href = `https://wa.me/13478633813?text=${encodeURIComponent(body)}`;
+        }
+
+        handymanForm.reset();
+        if (handymanFormContainer) handymanFormContainer.style.display = 'none';
+        handymanSuccess?.classList.add('is-visible');
+      } catch (err) {
+        if (handymanError) {
+          handymanError.textContent =
+            'We could not submit the form right now. Please try again, or send your list on WhatsApp at (347) 863-3813.';
+          handymanError.classList.add('is-visible');
+        }
+      } finally {
+        if (hmSubmitBtn) {
+          hmSubmitBtn.disabled = false;
+          hmSubmitBtn.innerHTML = originalBtnHtml;
+        }
+      }
     });
   }
 
