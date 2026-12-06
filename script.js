@@ -162,10 +162,24 @@
 
   const submitToWeb3Forms = async (formEl) => {
     const formData = new FormData(formEl);
+    const payload = {};
+    formData.forEach((value, key) => {
+      if (key === 'botcheck') {
+        payload[key] = Boolean(value);
+        return;
+      }
+      const trimmed = typeof value === 'string' ? value.trim() : value;
+      if (key === 'email' && trimmed === '') return;
+      payload[key] = trimmed;
+    });
+
     const response = await fetch(WEB3FORMS_ENDPOINT, {
       method: 'POST',
-      headers: { Accept: 'application/json' },
-      body: formData,
+      headers: {
+        'Content-Type': 'application/json',
+        Accept: 'application/json',
+      },
+      body: JSON.stringify(payload),
     });
     const data = await response.json();
     if (!response.ok || !data.success) {
@@ -203,11 +217,11 @@
       },
       {
         el: document.getElementById('projectAddress'),
-        validate: (v) => v.trim().length >= 3,
+        validate: (v) => v.trim().length >= 2,
       },
       {
         el: document.getElementById('projectDetails'),
-        validate: (v) => v.trim().length >= 8,
+        validate: (v) => v.trim().length >= 2,
       },
     ];
 
@@ -244,6 +258,11 @@
       });
 
       if (!isValid) {
+        if (quoteError) {
+          quoteError.textContent = 'Please complete the highlighted required fields above before sending.';
+          quoteError.classList.add('is-visible');
+        }
+        firstInvalid?.scrollIntoView({ behavior: 'smooth', block: 'center' });
         firstInvalid?.focus();
         return;
       }
@@ -301,9 +320,11 @@
           toastText: 'Quote request sent! We will reach out shortly.',
         });
       } catch (err) {
+        console.error('Web3Forms quote submit error:', err);
         if (quoteError) {
           quoteError.textContent =
-            'We could not submit the form right now. Please try again, or call/text (516) 400-3940 or WhatsApp (347) 863-3813.';
+            (err && err.message ? `${err.message} ` : '') +
+            'Please try again, or call/text (516) 400-3940 or WhatsApp (347) 863-3813.';
           quoteError.classList.add('is-visible');
         }
       } finally {
@@ -391,7 +412,7 @@
       { el: document.getElementById('hmPhone'), validate: (v) => v.replace(/\D/g, '').length >= 10 },
       { el: document.getElementById('hmEmail'), validate: (v) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.trim()) },
       { el: document.getElementById('hmArea'), validate: (v) => v.trim().length > 0 },
-      { el: document.getElementById('hmTasks'), validate: (v) => v.trim().length >= 6 },
+      { el: document.getElementById('hmTasks'), validate: (v) => v.trim().length >= 2 },
     ];
 
     hmFields.forEach(({ el, validate }) => {
@@ -424,6 +445,11 @@
       });
 
       if (!isValid) {
+        if (handymanError) {
+          handymanError.textContent = 'Please complete the highlighted required fields above before sending.';
+          handymanError.classList.add('is-visible');
+        }
+        firstInvalid?.scrollIntoView({ behavior: 'smooth', block: 'center' });
         firstInvalid?.focus();
         return;
       }
