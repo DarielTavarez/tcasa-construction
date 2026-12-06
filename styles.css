@@ -670,8 +670,8 @@ h1, h2, h3, h4 {
    ========================================================================== */
 .services-grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 28px;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 22px;
   margin-bottom: 36px;
 }
 
@@ -800,6 +800,86 @@ h1, h2, h3, h4 {
   transform: translateX(4px);
 }
 
+/* NEW SERVICE: Handyman & Home Maintenance Card */
+.service-card--new {
+  border: 2px solid var(--orange);
+  box-shadow: var(--shadow-md);
+}
+
+.service-card__new-banner {
+  background-color: var(--orange);
+  color: var(--white);
+  font-family: var(--font-heading);
+  font-size: 0.82rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  text-align: center;
+  padding: 11px 16px;
+}
+
+.service-card__body--handyman {
+  padding: 24px 22px;
+}
+
+.service-card__body--handyman h3 {
+  font-size: 1.3rem;
+  margin-bottom: 10px;
+}
+
+.service-card__body--handyman p {
+  font-size: 0.9rem;
+  line-height: 1.58;
+  margin-bottom: 18px;
+}
+
+.btn--full {
+  width: 100%;
+  padding: 12px 14px;
+  font-size: 0.86rem;
+  white-space: normal;
+  text-align: center;
+}
+
+.handyman-actions {
+  display: grid;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.handyman-checklist {
+  list-style: none;
+  display: grid;
+  gap: 7px;
+  padding-top: 16px;
+  border-top: 1px solid var(--border);
+  margin-top: auto;
+}
+
+.handyman-checklist li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: var(--navy);
+  padding: 4px 0;
+  border-bottom: 1px solid var(--surface);
+}
+
+.handyman-checklist li:last-child {
+  border-bottom: none;
+}
+
+.check-orange {
+  color: var(--orange);
+  font-weight: 800;
+  font-size: 1rem;
+  line-height: 1;
+  flex-shrink: 0;
+}
+
 /* Additional Marketing-Kit Services Banner */
 .extra-services {
   background-color: var(--navy);
@@ -811,6 +891,10 @@ h1, h2, h3, h4 {
   grid-template-columns: 1fr 1fr auto;
   align-items: center;
   gap: 28px;
+}
+
+.extra-services--single {
+  grid-template-columns: 1fr auto;
 }
 
 .extra-service-item {
@@ -1506,8 +1590,113 @@ h1, h2, h3, h4 {
 }
 
 /* ==========================================================================
+   Handyman Booking Modal
+   ========================================================================== */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 2000;
+  background-color: rgba(10, 25, 38, 0.78);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.modal-overlay[hidden] {
+  display: none;
+}
+
+.modal-dialog {
+  width: 100%;
+  max-width: 640px;
+  max-height: 92vh;
+  overflow-y: auto;
+  background-color: var(--white);
+  border-radius: var(--radius-md);
+  border-top: 5px solid var(--orange);
+  box-shadow: var(--shadow-lg);
+}
+
+.modal-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 24px 28px 18px;
+  background-color: var(--navy);
+  color: var(--white);
+}
+
+.modal-badge {
+  display: inline-block;
+  background-color: var(--orange);
+  color: var(--white);
+  font-family: var(--font-heading);
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  padding: 4px 10px;
+  border-radius: var(--radius-sm);
+  margin-bottom: 8px;
+}
+
+.modal-header h3 {
+  color: var(--white);
+  font-size: 1.45rem;
+}
+
+.modal-close {
+  width: 38px;
+  height: 38px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-dark);
+  background-color: var(--navy-muted);
+  color: var(--white);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background-color var(--transition), border-color var(--transition);
+}
+
+.modal-close:hover {
+  background-color: var(--orange);
+  border-color: var(--orange);
+}
+
+.modal-close svg {
+  width: 18px;
+  height: 18px;
+}
+
+.modal-body {
+  padding: 26px 28px 30px;
+  background-color: var(--surface);
+}
+
+.modal-intro {
+  font-size: 0.94rem;
+  color: var(--text-muted);
+  margin-bottom: 20px;
+}
+
+.modal-intro strong {
+  color: var(--navy);
+}
+
+/* ==========================================================================
    Responsive Design
    ========================================================================== */
+@media (max-width: 1180px) {
+  .services-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 24px;
+  }
+}
+
 @media (max-width: 1080px) {
   .values-grid {
     grid-template-columns: repeat(2, 1fr);
@@ -1532,10 +1721,6 @@ h1, h2, h3, h4 {
 }
 
 @media (max-width: 920px) {
-  .services-grid {
-    grid-template-columns: 1fr;
-  }
-
   .main-nav,
   .header__phone {
     display: none;

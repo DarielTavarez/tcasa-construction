@@ -207,4 +207,139 @@
     quoteSuccess?.classList.remove('is-visible');
     if (quoteFormContainer) quoteFormContainer.style.display = 'block';
   });
+
+  // 6. Handyman Visit Booking Modal (Opens form & sends directly to tcasaconstruction@gmail.com)
+  const handymanModal = document.getElementById('handymanModal');
+  const openHandymanModalBtn = document.getElementById('openHandymanModalBtn');
+  const closeHandymanModalBtn = document.getElementById('closeHandymanModalBtn');
+  const handymanForm = document.getElementById('handymanForm');
+  const handymanFormContainer = document.getElementById('handymanFormContainer');
+  const handymanSuccess = document.getElementById('handymanSuccess');
+  const handymanSummary = document.getElementById('handymanSummary');
+  const hmMailtoBtn = document.getElementById('hmMailtoBtn');
+  const hmWhatsappBtn = document.getElementById('hmWhatsappBtn');
+  const hmResetBtn = document.getElementById('hmResetBtn');
+  const hmPhoneInput = document.getElementById('hmPhone');
+
+  const openHandymanModal = () => {
+    if (!handymanModal) return;
+    handymanModal.hidden = false;
+    document.body.style.overflow = 'hidden';
+    setTimeout(() => document.getElementById('hmName')?.focus(), 50);
+  };
+
+  const closeHandymanModal = () => {
+    if (!handymanModal) return;
+    handymanModal.hidden = true;
+    document.body.style.overflow = '';
+  };
+
+  openHandymanModalBtn?.addEventListener('click', openHandymanModal);
+  closeHandymanModalBtn?.addEventListener('click', closeHandymanModal);
+
+  handymanModal?.addEventListener('click', (e) => {
+    if (e.target === handymanModal) closeHandymanModal();
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && handymanModal && !handymanModal.hidden) {
+      closeHandymanModal();
+    }
+  });
+
+  hmPhoneInput?.addEventListener('input', (e) => {
+    const digits = e.target.value.replace(/\D/g, '').slice(0, 10);
+    if (digits.length > 6) {
+      e.target.value = `(${digits.slice(0, 3)}) ${digits.slice(3, 6)}-${digits.slice(6)}`;
+    } else if (digits.length > 3) {
+      e.target.value = `(${digits.slice(0, 3)}) ${digits.slice(3)}`;
+    } else {
+      e.target.value = digits;
+    }
+  });
+
+  if (handymanForm) {
+    const hmFields = [
+      { el: document.getElementById('hmName'), validate: (v) => v.trim().length >= 2 },
+      { el: document.getElementById('hmPhone'), validate: (v) => v.replace(/\D/g, '').length >= 10 },
+      { el: document.getElementById('hmEmail'), validate: (v) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.trim()) },
+      { el: document.getElementById('hmArea'), validate: (v) => v.trim().length > 0 },
+      { el: document.getElementById('hmTasks'), validate: (v) => v.trim().length >= 6 },
+    ];
+
+    hmFields.forEach(({ el, validate }) => {
+      el?.addEventListener('input', () => {
+        if (validate(el.value)) el.closest('.form-field')?.classList.remove('has-error');
+      });
+      el?.addEventListener('change', () => {
+        if (validate(el.value)) el.closest('.form-field')?.classList.remove('has-error');
+      });
+    });
+
+    handymanForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      let isValid = true;
+      let firstInvalid = null;
+
+      hmFields.forEach(({ el, validate }) => {
+        if (!el) return;
+        const ok = validate(el.value);
+        el.closest('.form-field')?.classList.toggle('has-error', !ok);
+        if (!ok) {
+          isValid = false;
+          if (!firstInvalid) firstInvalid = el;
+        }
+      });
+
+      if (!isValid) {
+        firstInvalid?.focus();
+        return;
+      }
+
+      const name = document.getElementById('hmName').value.trim();
+      const phone = document.getElementById('hmPhone').value.trim();
+      const email = document.getElementById('hmEmail').value.trim();
+      const area = document.getElementById('hmArea').value.trim();
+      const tasks = document.getElementById('hmTasks').value.trim();
+
+      const escapeHtml = (str) =>
+        str.replace(/[&<>"']/g, (m) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
+
+      if (handymanSummary) {
+        handymanSummary.innerHTML = `
+          <div><strong>Name:</strong> ${escapeHtml(name)}</div>
+          <div><strong>Phone:</strong> ${escapeHtml(phone)}</div>
+          <div><strong>Email:</strong> ${escapeHtml(email)}</div>
+          <div><strong>Service Area:</strong> ${escapeHtml(area)}</div>
+          <div><strong>Repair / Punch List:</strong> ${escapeHtml(tasks)}</div>
+        `;
+      }
+
+      const subject = `Handyman Visit Request — ${name} (${area})`;
+      const body =
+        `Hello TCasa Construction,\n\nI would like to book a Handyman & Home Maintenance visit:\n\n` +
+        `Name: ${name}\n` +
+        `Phone: ${phone}\n` +
+        `Email: ${email}\n` +
+        `Service Area: ${area}\n\n` +
+        `Repair / Punch List:\n${tasks}`;
+
+      const mailtoHref = `mailto:tcasaconstruction@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+      const waHref = `https://wa.me/13478633813?text=${encodeURIComponent(body)}`;
+
+      if (hmMailtoBtn) hmMailtoBtn.href = mailtoHref;
+      if (hmWhatsappBtn) hmWhatsappBtn.href = waHref;
+
+      if (handymanFormContainer) handymanFormContainer.style.display = 'none';
+      handymanSuccess?.classList.add('is-visible');
+
+      // Launch email client directly addressed to tcasaconstruction@gmail.com
+      window.location.href = mailtoHref;
+    });
+  }
+
+  hmResetBtn?.addEventListener('click', () => {
+    handymanSuccess?.classList.remove('is-visible');
+    if (handymanFormContainer) handymanFormContainer.style.display = 'block';
+  });
 })();

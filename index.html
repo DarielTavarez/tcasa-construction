@@ -288,10 +288,40 @@
               </div>
             </div>
           </article>
+
+          <!-- NEW SERVICE: Handyman & Home Maintenance -->
+          <article class="service-card service-card--new" id="handyman-service">
+            <div class="service-card__new-banner">NEW SERVICE</div>
+            <div class="service-card__body service-card__body--handyman">
+              <h3>Handyman &amp; Home Maintenance</h3>
+              <p>New at TCASA: the small jobs and repairs you&rsquo;ve been putting off, done by the same trusted crew behind our remodels. TCASA Construction is a licensed and insured contractor for handyman and home services too. Open to every homeowner, new customers welcome.</p>
+
+              <div class="handyman-actions">
+                <button type="button" class="btn btn--primary btn--full" id="openHandymanModalBtn">
+                  Book a Handyman Visit
+                </button>
+                <a href="https://wa.me/13478633813?text=Hi%20TCasa%20Construction%2C%20I%27d%20like%20to%20send%20my%20Handyman%20%26%20Home%20Maintenance%20list%3A%20" target="_blank" rel="noopener" class="btn btn--outline-navy btn--full">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+                  Send your list on WhatsApp
+                </a>
+              </div>
+
+              <ul class="handyman-checklist">
+                <li><span>Drywall &amp; Paint Touch-ups</span> <span class="check-orange" aria-hidden="true">&#10003;</span></li>
+                <li><span>Door, Lock &amp; Trim Repairs</span> <span class="check-orange" aria-hidden="true">&#10003;</span></li>
+                <li><span>Faucet &amp; Fixture Swaps</span> <span class="check-orange" aria-hidden="true">&#10003;</span></li>
+                <li><span>Tile, Grout &amp; Caulking</span> <span class="check-orange" aria-hidden="true">&#10003;</span></li>
+                <li><span>Light Carpentry &amp; Shelving</span> <span class="check-orange" aria-hidden="true">&#10003;</span></li>
+                <li><span>TV Mounting &amp; Assembly</span> <span class="check-orange" aria-hidden="true">&#10003;</span></li>
+                <li><span>Punch Lists (Big or Small)</span> <span class="check-orange" aria-hidden="true">&#10003;</span></li>
+                <li><span>Seasonal Home Maintenance</span> <span class="check-orange" aria-hidden="true">&#10003;</span></li>
+              </ul>
+            </div>
+          </article>
         </div>
 
-        <!-- Additional Specialties from TCasa Marketing Kit -->
-        <div class="extra-services">
+        <!-- Additional Specialty from TCasa Marketing Kit -->
+        <div class="extra-services extra-services--single">
           <div class="extra-service-item">
             <div class="extra-service-item__icon" aria-hidden="true">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="12" y1="3" x2="12" y2="21"/></svg>
@@ -299,16 +329,6 @@
             <div>
               <h4>Bathroom Remodeling</h4>
               <p>Custom tile showers, modern vanities, waterproofing, fixtures, and complete bathroom upgrades built to last.</p>
-            </div>
-          </div>
-
-          <div class="extra-service-item">
-            <div class="extra-service-item__icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
-            </div>
-            <div>
-              <h4>Handyman &amp; Home Maintenance</h4>
-              <p>Dependable repairs, drywall patching, door &amp; trim carpentry, fixture swaps, and seasonal home upkeep.</p>
             </div>
           </div>
 
@@ -731,6 +751,87 @@
       </div>
     </div>
   </footer>
+
+  <!-- Handyman Visit Booking Modal (Sends directly to tcasaconstruction@gmail.com) -->
+  <div class="modal-overlay" id="handymanModal" role="dialog" aria-modal="true" aria-labelledby="handymanModalTitle" hidden>
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <div>
+          <span class="modal-badge">NEW SERVICE</span>
+          <h3 id="handymanModalTitle">Book a Handyman Visit</h3>
+        </div>
+        <button type="button" class="modal-close" id="closeHandymanModalBtn" aria-label="Close booking form">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+
+      <div class="modal-body">
+        <div id="handymanFormContainer">
+          <p class="modal-intro">Fill out your repair or punch list below and submit &mdash; your request goes straight to <strong>tcasaconstruction@gmail.com</strong>.</p>
+          <form id="handymanForm" novalidate>
+            <div class="form-grid">
+              <div class="form-field">
+                <label for="hmName">Full Name <span>*</span></label>
+                <input type="text" id="hmName" name="name" placeholder="e.g. Jordan Rivera" required autocomplete="name">
+                <span class="form-error">Please enter your full name.</span>
+              </div>
+
+              <div class="form-field">
+                <label for="hmPhone">Phone Number <span>*</span></label>
+                <input type="tel" id="hmPhone" name="phone" placeholder="(516) 555-0192" required autocomplete="tel">
+                <span class="form-error">Please enter a valid 10-digit phone number.</span>
+              </div>
+
+              <div class="form-field">
+                <label for="hmEmail">Your Email <span>*</span></label>
+                <input type="email" id="hmEmail" name="email" placeholder="you@example.com" required autocomplete="email">
+                <span class="form-error">Please enter a valid email address.</span>
+              </div>
+
+              <div class="form-field">
+                <label for="hmArea">Service Area <span>*</span></label>
+                <select id="hmArea" name="area" required>
+                  <option value="">Select your area...</option>
+                  <option value="Queens">Queens</option>
+                  <option value="Brooklyn">Brooklyn</option>
+                  <option value="Bronx">Bronx</option>
+                  <option value="Nassau County">Nassau County</option>
+                  <option value="Suffolk County">Suffolk County</option>
+                </select>
+                <span class="form-error">Please select your service area.</span>
+              </div>
+
+              <div class="form-field form-field--full">
+                <label for="hmTasks">Repair / Punch List Details <span>*</span></label>
+                <textarea id="hmTasks" name="tasks" placeholder="List the small fixes, repairs, or maintenance items you'd like handled..." required></textarea>
+                <span class="form-error">Please share the items you need help with.</span>
+              </div>
+            </div>
+
+            <div class="form-actions">
+              <button type="submit" class="btn btn--primary">
+                Send Handyman Request to Email
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+              </button>
+              <span class="form-note">Sends to tcasaconstruction@gmail.com</span>
+            </div>
+          </form>
+        </div>
+
+        <div class="quote-success" id="handymanSuccess" aria-live="polite">
+          <span class="quote-success__badge">Email Ready</span>
+          <h4>Your Handyman Visit Request Is Ready to Send!</h4>
+          <p>Your email client should open automatically addressed to <strong>tcasaconstruction@gmail.com</strong>. If it didn&rsquo;t open, click below to open your email or send via WhatsApp instead.</p>
+          <div class="quote-summary" id="handymanSummary"></div>
+          <div class="quote-success__btns">
+            <a href="#" id="hmMailtoBtn" class="btn btn--primary btn--sm">Open Email to tcasaconstruction@gmail.com</a>
+            <a href="#" id="hmWhatsappBtn" target="_blank" rel="noopener" class="btn btn--navy btn--sm">Send on WhatsApp Instead</a>
+            <button type="button" id="hmResetBtn" class="btn btn--outline-navy btn--sm">Edit Request</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
 
   <script src="script.js"></script>
 </body>
