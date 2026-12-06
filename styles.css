@@ -1148,6 +1148,10 @@ h1, h2, h3, h4 {
   gap: 24px;
 }
 
+.reviews-grid .review-card:last-child:nth-child(odd) {
+  grid-column: 1 / -1;
+}
+
 .review-card {
   background-color: var(--white);
   border: 1px solid var(--border);
