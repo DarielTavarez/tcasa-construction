@@ -504,9 +504,13 @@ h1, h2, h3, h4 {
 
 .hero h1 {
   color: var(--white);
-  font-size: clamp(2.45rem, 5vw, 3.85rem);
-  line-height: 1.08;
-  margin-bottom: 16px;
+  font-size: clamp(2.2rem, 4.3vw, 3.45rem);
+  line-height: 1.1;
+  margin-bottom: 20px;
+}
+
+.hero h1 span {
+  color: var(--orange);
 }
 
 .hero__subhead {
