@@ -10,7 +10,7 @@ Responsive residential construction website for **TCasa Construction** (Danilo T
   - Core Values Grid (Reliability, Great Communication, Integrity, Quality Work)
   - Flagship Services Cards (Kitchen Renovation, Basement Remodeling, Custom Additions & Closets) + Bathrooms & Handyman Maintenance bar
   - Client Testimonials Grid with interactive highlight switcher
-  - Service Areas Directory (Flushing, Brooklyn, Jamaica, Bayside, Queens Village, Little Neck, Whitestone, Floral Park, Bellerose, Montgomery, NY) with click-to-prefill quote support
+  - Service Areas Directory (Queens, Brooklyn, Bronx, Nassau County, Suffolk County) with click-to-prefill quote support
   - Interactive Quote Request Form with validation and one-click WhatsApp / Email handoff
   - Contact Footer with official white logo and business hours
 
