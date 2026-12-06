@@ -945,6 +945,7 @@
             <input type="hidden" name="access_key" value="7db93c45-92fa-4e5e-8554-c3f87f49c984">
             <input type="hidden" name="subject" id="hmSubject" value="New Handyman Visit Request — TCasa Construction">
             <input type="hidden" name="from_name" value="TCasa Construction Website">
+            <input type="hidden" name="submission_channel" value="Handyman Booking">
             <input type="hidden" name="service" value="Handyman & Home Maintenance">
             <input type="checkbox" name="botcheck" style="display: none;" tabindex="-1" autocomplete="off">
 
@@ -962,14 +963,14 @@
               </div>
 
               <div class="form-field">
-                <label for="hmEmail">Your Email <span>*</span></label>
-                <input type="email" id="hmEmail" name="email" placeholder="you@example.com" required autocomplete="email">
+                <label for="hmEmail">Email Address</label>
+                <input type="email" id="hmEmail" name="email" placeholder="you@example.com (optional)" autocomplete="email">
                 <span class="form-error">Please enter a valid email address.</span>
               </div>
 
               <div class="form-field">
                 <label for="hmArea">Service Area <span>*</span></label>
-                <select id="hmArea" name="service_area" required>
+                <select id="hmArea" name="address" required>
                   <option value="">Select your area...</option>
                   <option value="Queens">Queens</option>
                   <option value="Brooklyn">Brooklyn</option>
@@ -1045,6 +1046,6 @@
     <button type="button" class="toast-notification__close" id="closeToastBtn" aria-label="Dismiss notification">&times;</button>
   </div>
 
-  <script src="script.js?v=4"></script>
+  <script src="script.js?v=5"></script>
 </body>
 </html>

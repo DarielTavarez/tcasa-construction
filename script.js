@@ -410,7 +410,7 @@
     const hmFields = [
       { el: document.getElementById('hmName'), validate: (v) => v.trim().length >= 2 },
       { el: document.getElementById('hmPhone'), validate: (v) => v.replace(/\D/g, '').length >= 10 },
-      { el: document.getElementById('hmEmail'), validate: (v) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.trim()) },
+      { el: document.getElementById('hmEmail'), validate: (v) => v.trim() === '' || /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.trim()) },
       { el: document.getElementById('hmArea'), validate: (v) => v.trim().length > 0 },
       { el: document.getElementById('hmTasks'), validate: (v) => v.trim().length >= 2 },
     ];
@@ -477,7 +477,7 @@
           handymanSummary.innerHTML = `
             <div><strong>Name:</strong> ${escapeHtml(name)}</div>
             <div><strong>Phone:</strong> ${escapeHtml(phone)}</div>
-            <div><strong>Email:</strong> ${escapeHtml(email)}</div>
+            ${email ? `<div><strong>Email:</strong> ${escapeHtml(email)}</div>` : ''}
             <div><strong>Service Area:</strong> ${escapeHtml(area)}</div>
             <div><strong>Repair / Punch List:</strong> ${escapeHtml(tasks)}</div>
           `;
@@ -487,7 +487,7 @@
           `Hello TCasa Construction, I just booked a Handyman & Home Maintenance visit:\n\n` +
           `Name: ${name}\n` +
           `Phone: ${phone}\n` +
-          `Email: ${email}\n` +
+          (email ? `Email: ${email}\n` : '') +
           `Service Area: ${area}\n\n` +
           `Repair / Punch List:\n${tasks}`;
 
@@ -500,9 +500,11 @@
         handymanSuccess?.classList.add('is-visible');
         showToast('Handyman visit request sent! We will reach out shortly.');
       } catch (err) {
+        console.error('Web3Forms handyman submit error:', err);
         if (handymanError) {
           handymanError.textContent =
-            'We could not submit the form right now. Please try again, or send your list on WhatsApp at (347) 863-3813.';
+            (err && err.message ? `${err.message} ` : '') +
+            'Please try again, or send your list on WhatsApp at (347) 863-3813.';
           handymanError.classList.add('is-visible');
         }
       } finally {
