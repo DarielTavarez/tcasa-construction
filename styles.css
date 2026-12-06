@@ -2052,6 +2052,13 @@ h1, h2, h3, h4 {
 @media (max-width: 960px) {
   .services-grid--three,
   .services-grid--two {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 680px) {
+  .services-grid--three,
+  .services-grid--two {
     grid-template-columns: 1fr;
   }
 }

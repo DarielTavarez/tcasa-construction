@@ -8,7 +8,7 @@ Responsive residential construction website for **TCasa Construction** (Danilo T
   - Top Utility Bar & Sticky Header Navigation
   - Full-bleed Hero Section with dual CTAs & credentials strip
   - Core Values Grid (Reliability, Great Communication, Integrity, Quality Work)
-  - Flagship Services Cards (Kitchen Renovation, Basement Remodeling, Custom Additions & Closets) + Bathrooms & Handyman Maintenance bar
+  - Flagship Services Cards (Kitchen Renovation, Bathroom Remodeling, Basement Remodeling, Custom Closet Design & Installation, All Home Improvements & General Contracting, and Featured Handyman & Home Maintenance)
   - Client Testimonials Grid with interactive highlight switcher
   - Service Areas Directory (Queens, Brooklyn, Bronx, Nassau County, Suffolk County) with click-to-prefill quote support
   - Interactive Quote Request Form with validation and one-click WhatsApp / Email handoff
