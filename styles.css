@@ -823,9 +823,20 @@ h1, h2, h3, h4 {
    ========================================================================== */
 .services-grid {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 22px;
-  margin-bottom: 36px;
+  gap: 26px;
+  margin-bottom: 28px;
+}
+
+.services-grid:last-child {
+  margin-bottom: 0;
+}
+
+.services-grid--three {
+  grid-template-columns: repeat(3, 1fr);
+}
+
+.services-grid--two {
+  grid-template-columns: repeat(2, 1fr);
 }
 
 .service-card {
@@ -2027,9 +2038,21 @@ h1, h2, h3, h4 {
    Responsive Design
    ========================================================================== */
 @media (max-width: 1180px) {
-  .services-grid {
+  .services-grid--three {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+  }
+
+  .services-grid--two {
     grid-template-columns: repeat(2, 1fr);
-    gap: 24px;
+    gap: 22px;
+  }
+}
+
+@media (max-width: 960px) {
+  .services-grid--three,
+  .services-grid--two {
+    grid-template-columns: 1fr;
   }
 }
 
