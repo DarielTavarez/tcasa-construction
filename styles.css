@@ -379,7 +379,7 @@ h1, h2, h3, h4 {
 .main-nav {
   display: flex;
   align-items: center;
-  gap: 28px;
+  gap: 22px;
 }
 
 .main-nav a {
@@ -651,6 +651,119 @@ h1, h2, h3, h4 {
 .trust-strip__sub {
   font-size: 0.8rem;
   color: rgba(255, 255, 255, 0.72);
+}
+
+/* ==========================================================================
+   About Us Section
+   ========================================================================== */
+.about-layout {
+  display: grid;
+  grid-template-columns: 1.35fr 0.95fr;
+  gap: 48px;
+  align-items: center;
+}
+
+.about-content h2 {
+  font-size: clamp(1.85rem, 3vw, 2.55rem);
+  margin-bottom: 22px;
+}
+
+.about-quote {
+  font-size: 1.12rem;
+  line-height: 1.75;
+  color: var(--dark-gray);
+  background-color: var(--surface);
+  border-left: 5px solid var(--orange);
+  border-radius: var(--radius-sm);
+  padding: 26px 28px;
+  margin-bottom: 18px;
+}
+
+.about-signature {
+  font-family: var(--font-heading);
+  font-size: 0.96rem;
+  color: var(--text-muted);
+  margin-bottom: 28px;
+}
+
+.about-signature strong {
+  color: var(--navy);
+  font-weight: 800;
+}
+
+.about-actions {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.about-card {
+  background-color: var(--navy);
+  color: var(--white);
+  border-top: 5px solid var(--orange);
+  border-radius: var(--radius-md);
+  padding: 34px 30px;
+  box-shadow: var(--shadow-md);
+}
+
+.about-card__logo {
+  height: 48px;
+  width: auto;
+  margin-bottom: 24px;
+}
+
+.about-stats {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 14px;
+  margin-bottom: 24px;
+}
+
+.about-stat {
+  background-color: var(--navy-muted);
+  border: 1px solid var(--border-dark);
+  border-radius: var(--radius-sm);
+  padding: 16px;
+}
+
+.about-stat__num {
+  display: block;
+  font-family: var(--font-heading);
+  font-size: 1.7rem;
+  font-weight: 800;
+  color: var(--orange);
+  line-height: 1.1;
+  margin-bottom: 4px;
+}
+
+.about-stat__label {
+  font-size: 0.8rem;
+  color: rgba(255, 255, 255, 0.82);
+  font-weight: 600;
+}
+
+.about-card__list {
+  list-style: none;
+  display: grid;
+  gap: 10px;
+  padding-top: 20px;
+  border-top: 1px solid var(--border-dark);
+}
+
+.about-card__list li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.92rem;
+  color: rgba(255, 255, 255, 0.9);
+}
+
+.about-card__list li::before {
+  content: "\2713";
+  color: var(--orange);
+  font-weight: 800;
+  flex-shrink: 0;
 }
 
 /* ==========================================================================
@@ -1787,6 +1900,11 @@ h1, h2, h3, h4 {
 }
 
 @media (max-width: 1080px) {
+  .about-layout {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+
   .values-grid {
     grid-template-columns: repeat(2, 1fr);
   }
