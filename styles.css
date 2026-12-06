@@ -1575,6 +1575,24 @@ h1, h2, h3, h4 {
   flex-wrap: wrap;
 }
 
+.form-actions--dual {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.form-actions__buttons {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  width: 100%;
+}
+
+.form-actions__buttons .btn {
+  flex: 1 1 200px;
+}
+
 .form-note {
   font-size: 0.82rem;
   color: var(--text-muted);
@@ -1909,6 +1927,100 @@ h1, h2, h3, h4 {
 
 .modal-intro strong {
   color: var(--navy);
+}
+
+.modal-dialog--compact {
+  max-width: 520px;
+}
+
+.sent-modal__body {
+  text-align: left;
+}
+
+.sent-modal__icon {
+  width: 52px;
+  height: 52px;
+  border-radius: var(--radius-sm);
+  background-color: var(--orange);
+  color: var(--white);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 16px;
+}
+
+.sent-modal__icon svg {
+  width: 28px;
+  height: 28px;
+}
+
+.sent-modal__text {
+  font-size: 0.96rem;
+  color: var(--dark-gray);
+  margin-bottom: 18px;
+}
+
+.sent-modal__actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+}
+
+/* Floating Sent Toast Notification */
+.toast-notification {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  z-index: 2500;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  max-width: 420px;
+  background-color: var(--navy);
+  color: var(--white);
+  border-left: 5px solid var(--orange);
+  border-radius: var(--radius-sm);
+  padding: 15px 18px;
+  box-shadow: var(--shadow-lg);
+}
+
+.toast-notification[hidden] {
+  display: none;
+}
+
+.toast-notification__check {
+  width: 26px;
+  height: 26px;
+  border-radius: var(--radius-sm);
+  background-color: var(--orange);
+  color: var(--white);
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.toast-notification__msg {
+  font-family: var(--font-heading);
+  font-size: 0.9rem;
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+.toast-notification__close {
+  background: none;
+  border: none;
+  color: rgba(255, 255, 255, 0.72);
+  font-size: 1.35rem;
+  line-height: 1;
+  cursor: pointer;
+  padding: 0 4px;
+  margin-left: auto;
+}
+
+.toast-notification__close:hover {
+  color: var(--orange);
 }
 
 /* ==========================================================================

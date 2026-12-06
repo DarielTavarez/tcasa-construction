@@ -104,6 +104,62 @@
   const escapeHtml = (str) =>
     str.replace(/[&<>"']/g, (m) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
 
+  // Instant Sent Confirmation Popup & Toast Notification
+  const sentModal = document.getElementById('sentModal');
+  const sentModalTitle = document.getElementById('sentModalTitle');
+  const sentModalText = document.getElementById('sentModalText');
+  const sentModalSummary = document.getElementById('sentModalSummary');
+  const closeSentModalBtn = document.getElementById('closeSentModalBtn');
+  const sentModalDoneBtn = document.getElementById('sentModalDoneBtn');
+  const sentToast = document.getElementById('sentToast');
+  const sentToastMsg = document.getElementById('sentToastMsg');
+  const closeToastBtn = document.getElementById('closeToastBtn');
+  let toastTimer = null;
+
+  const showToast = (msg) => {
+    if (!sentToast) return;
+    if (sentToastMsg) sentToastMsg.textContent = msg;
+    sentToast.hidden = false;
+    if (toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => {
+      sentToast.hidden = true;
+    }, 6500);
+  };
+
+  closeToastBtn?.addEventListener('click', () => {
+    if (sentToast) sentToast.hidden = true;
+    if (toastTimer) clearTimeout(toastTimer);
+  });
+
+  const openSentModal = ({ title, text, summaryHtml, toastText }) => {
+    if (sentModalTitle) sentModalTitle.textContent = title;
+    if (sentModalText) sentModalText.textContent = text;
+    if (sentModalSummary) sentModalSummary.innerHTML = summaryHtml;
+    if (sentModal) {
+      sentModal.hidden = false;
+      document.body.style.overflow = 'hidden';
+      setTimeout(() => sentModalDoneBtn?.focus(), 50);
+    }
+    showToast(toastText || 'Sent! We received your request.');
+  };
+
+  const closeSentModal = () => {
+    if (!sentModal) return;
+    sentModal.hidden = true;
+    document.body.style.overflow = '';
+  };
+
+  closeSentModalBtn?.addEventListener('click', closeSentModal);
+  sentModalDoneBtn?.addEventListener('click', closeSentModal);
+  sentModal?.addEventListener('click', (e) => {
+    if (e.target === sentModal) closeSentModal();
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && sentModal && !sentModal.hidden) {
+      closeSentModal();
+    }
+  });
+
   const submitToWeb3Forms = async (formEl) => {
     const formData = new FormData(formEl);
     const response = await fetch(WEB3FORMS_ENDPOINT, {
@@ -122,8 +178,9 @@
   const quoteSummary = document.getElementById('quoteSummary');
   const quoteError = document.getElementById('quoteError');
   const quoteSubmitBtn = document.getElementById('quoteSubmitBtn');
+  const quoteWhatsappSubmitBtn = document.getElementById('quoteWhatsappSubmitBtn');
   const quoteSubject = document.getElementById('quoteSubject');
-  const sendWhatsappBtn = document.getElementById('sendWhatsappBtn');
+  const quoteChannel = document.getElementById('quoteChannel');
   const resetQuoteBtn = document.getElementById('resetQuoteBtn');
 
   if (quoteForm) {
@@ -167,8 +224,7 @@
       });
     });
 
-    quoteForm.addEventListener('submit', async (e) => {
-      e.preventDefault();
+    const handleQuoteSubmit = async (channel, activeBtn) => {
       if (quoteError) {
         quoteError.textContent = '';
         quoteError.classList.remove('is-visible');
@@ -195,52 +251,55 @@
       const name = document.getElementById('clientName').value.trim();
       const phone = document.getElementById('clientPhone').value.trim();
       const email = document.getElementById('clientEmail').value.trim();
-      const preferredContact = document.getElementById('preferredContact')?.value || 'Call or Text';
+      const preferredContactEl = document.getElementById('preferredContact');
+      if (channel === 'WhatsApp' && preferredContactEl) {
+        preferredContactEl.value = 'WhatsApp';
+      }
+      const preferredContact = preferredContactEl?.value || channel;
       const service = document.getElementById('serviceNeeded').value.trim();
       const address = document.getElementById('projectAddress').value.trim();
       const details = document.getElementById('projectDetails').value.trim();
 
+      if (quoteChannel) quoteChannel.value = channel;
       if (quoteSubject) {
-        quoteSubject.value = `New Free Quote Request — ${service} (${name})`;
+        quoteSubject.value = `New Free Quote Request (${channel}) — ${service} (${name})`;
       }
 
-      const originalBtnHtml = quoteSubmitBtn ? quoteSubmitBtn.innerHTML : '';
-      if (quoteSubmitBtn) {
-        quoteSubmitBtn.disabled = true;
-        quoteSubmitBtn.textContent = 'Sending Request...';
-      }
+      const originalEmailHtml = quoteSubmitBtn ? quoteSubmitBtn.innerHTML : '';
+      const originalWaHtml = quoteWhatsappSubmitBtn ? quoteWhatsappSubmitBtn.innerHTML : '';
+      if (quoteSubmitBtn) quoteSubmitBtn.disabled = true;
+      if (quoteWhatsappSubmitBtn) quoteWhatsappSubmitBtn.disabled = true;
+      if (activeBtn) activeBtn.textContent = 'Sending...';
 
       try {
         await submitToWeb3Forms(quoteForm);
 
-        if (quoteSummary) {
-          quoteSummary.innerHTML = `
-            <div><strong>Name:</strong> ${escapeHtml(name)}</div>
-            <div><strong>Phone:</strong> ${escapeHtml(phone)}</div>
-            ${email ? `<div><strong>Email:</strong> ${escapeHtml(email)}</div>` : ''}
-            <div><strong>Preferred Contact:</strong> ${escapeHtml(preferredContact)}</div>
-            <div><strong>Service Needed:</strong> ${escapeHtml(service)}</div>
-            <div><strong>Address / Area:</strong> ${escapeHtml(address)}</div>
-            <div><strong>Project Details:</strong> ${escapeHtml(details)}</div>
-          `;
-        }
+        const summaryHtml = `
+          <div><strong>Sent Via:</strong> ${escapeHtml(channel)} (Instant Delivery)</div>
+          <div><strong>Name:</strong> ${escapeHtml(name)}</div>
+          <div><strong>Phone:</strong> ${escapeHtml(phone)}</div>
+          ${email ? `<div><strong>Email:</strong> ${escapeHtml(email)}</div>` : ''}
+          <div><strong>Preferred Contact:</strong> ${escapeHtml(preferredContact)}</div>
+          <div><strong>Service Needed:</strong> ${escapeHtml(service)}</div>
+          <div><strong>Address / Area:</strong> ${escapeHtml(address)}</div>
+          <div><strong>Project Details:</strong> ${escapeHtml(details)}</div>
+        `;
 
-        const messageText =
-          `Hello TCasa Construction, I just submitted a free estimate request:\n` +
-          `Name: ${name}\n` +
-          `Phone: ${phone}\n` +
-          (email ? `Email: ${email}\n` : '') +
-          `Service: ${service}\n` +
-          `Address/Area: ${address}\n` +
-          `Details: ${details}`;
-
-        if (sendWhatsappBtn) {
-          sendWhatsappBtn.href = `https://wa.me/13478633813?text=${encodeURIComponent(messageText)}`;
-        }
+        if (quoteSummary) quoteSummary.innerHTML = summaryHtml;
 
         quoteForm.reset();
         if (quoteFormContainer) quoteFormContainer.style.display = 'none';
         quoteSuccess?.classList.add('is-visible');
+
+        openSentModal({
+          title: 'Your Quote Request Was Sent!',
+          text:
+            channel === 'WhatsApp'
+              ? 'We received your quote request right away and noted that you prefer a WhatsApp reply. Our team will reach out shortly during business hours (Mon–Sat 8am–5pm).'
+              : 'We received your quote request right away! Our team will reach out shortly during business hours (Mon–Sat 8am–5pm).',
+          summaryHtml,
+          toastText: 'Quote request sent! We will reach out shortly.',
+        });
       } catch (err) {
         if (quoteError) {
           quoteError.textContent =
@@ -250,9 +309,22 @@
       } finally {
         if (quoteSubmitBtn) {
           quoteSubmitBtn.disabled = false;
-          quoteSubmitBtn.innerHTML = originalBtnHtml;
+          quoteSubmitBtn.innerHTML = originalEmailHtml;
+        }
+        if (quoteWhatsappSubmitBtn) {
+          quoteWhatsappSubmitBtn.disabled = false;
+          quoteWhatsappSubmitBtn.innerHTML = originalWaHtml;
         }
       }
+    };
+
+    quoteForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      handleQuoteSubmit('Email', quoteSubmitBtn);
+    });
+
+    quoteWhatsappSubmitBtn?.addEventListener('click', () => {
+      handleQuoteSubmit('WhatsApp', quoteWhatsappSubmitBtn);
     });
   }
 
@@ -400,6 +472,7 @@
         handymanForm.reset();
         if (handymanFormContainer) handymanFormContainer.style.display = 'none';
         handymanSuccess?.classList.add('is-visible');
+        showToast('Handyman visit request sent! We will reach out shortly.');
       } catch (err) {
         if (handymanError) {
           handymanError.textContent =
